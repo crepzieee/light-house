@@ -1,5 +1,5 @@
 /*
- * AgentReady scoring engine.
+ * Shoal scoring engine.
  * Pure functions only: no network, no DOM. app.js fetches the data, this file judges it,
  * and tests.js checks it. Works in the browser (window.AgentReady) and in Node (require).
  */

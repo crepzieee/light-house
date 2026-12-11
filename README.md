@@ -1,10 +1,10 @@
-# AgentReady
+# Shoal
 
 **Lighthouse for how AI-friendly your codebase is.**
 
 Paste a public GitHub repo and get an A–F grade for how well AI coding agents (Claude, Cursor, Copilot) will work in it, the exact fixes in order of impact, and a ready-to-commit `AGENTS.md`.
 
-![AgentReady grading psf/requests: a D, 62 out of 100, with a breakdown by category](docs/screenshot.png)
+![Shoal grading BurntSushi/ripgrep: a D, 65 out of 100, a water-filled gauge and a school of fish swimming behind the page](docs/screenshot.png)
 
 ### [Live demo → crepzieee.github.io/light-house](https://crepzieee.github.io/light-house/)
 
@@ -12,7 +12,7 @@ Try it on your own repo. It takes a few seconds, needs no account and no API key
 
 ## What you get
 
-- **A grade and a score out of 100**, with a breakdown per check.
+- **A grade and a score out of 100**, shown as a gauge that fills with water, with a breakdown per check. The page is an ocean: the healthier the repo, the bigger the school of fish swimming behind it.
 - **A prioritized list of fixes.** Each one says how many points it is worth and includes a snippet you can paste (a `package.json` script, a CI workflow, a linter config).
 - **A context-hogs table.** The files so large they flood an agent's context window, with sizes and estimated token cost.
 - **A generated `AGENTS.md`**, filled in from what was detected (install, test, build and lint commands, top-level folders, large files to avoid). Copy it or download it.
@@ -40,7 +40,7 @@ Everything runs in your browser. There is no backend and there are no dependenci
 1. `app.js` takes the repo URL and asks the public GitHub API for the repo's metadata and its full file tree (2 requests).
 2. `scoring.js` picks out the few root files worth reading (`package.json`, `README`, `AGENTS.md`, `tsconfig.json`, `pyproject.toml`, `Makefile`, and so on) and `app.js` downloads them from `raw.githubusercontent.com`, which does not count against the API limit.
 3. `scoring.js` scores everything. It is pure functions with no network or DOM access, which is what makes it easy to test.
-4. `app.js` renders the result.
+4. `app.js` renders the result, and `ocean.js` sizes the school of fish to match the score. Fish, bubbles and light rays are drawn on a canvas, drift away from your cursor, and stay still if you have reduced motion turned on.
 
 **Rate limits.** GitHub allows 60 unauthenticated API requests an hour per network. A score costs 2, and results are cached in your browser for 15 minutes, so you can score about 30 different repos an hour. If you hit the limit, the page tells you how many minutes until it resets. Bad URLs, private or missing repos and empty repos each get their own plain-language message.
 
