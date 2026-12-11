@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d12">
+  <title>AgentReady: how AI-friendly is your repo?</title>
+  <meta name="description" content="Lighthouse for how AI-friendly your codebase is. Paste a public GitHub repo and get an A–F grade for how well Claude, Cursor and Copilot will work in it, plus exact fixes.">
+  <meta property="og:title" content="AgentReady: how AI-friendly is your repo?">
+  <meta property="og:description" content="Paste a public GitHub repo. Get an A–F grade for AI coding agents, a prioritized fix list and a generated AGENTS.md.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0d12'/><path d='M13 11h6l2 16H11z' fill='%23f5b83d'/><rect x='12' y='6' width='8' height='5' rx='1.5' fill='%23fff'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="./">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <path class="beam" d="M16 8 L31 3 L31 13 Z"/><path class="beam" d="M16 8 L1 3 L1 13 Z"/>
+        <path class="tower" d="M12.5 11h7l2 18h-11z"/><path class="stripe" d="M12.2 17h7.6l.4 3.5h-8.4z"/>
+        <rect class="lamp" x="12" y="5" width="8" height="6" rx="1.5"/>
+      </svg>
+      <span>AgentReady</span>
+    </a>
+    <a class="gh-link" href="https://github.com/crepzieee/light-house" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Lighthouse for how AI-friendly your codebase is</p>
+      <h1>How well will AI coding agents work in your repo?</h1>
+      <p class="lede">Paste a public GitHub repo. Get an A–F grade for Claude, Cursor and Copilot, the exact fixes in order of impact, and a ready-to-commit AGENTS.md.</p>
+
+      <form id="form" class="search" autocomplete="off">
+        <label for="repo" class="sr-only">GitHub repo</label>
+        <input id="repo" name="repo" type="text" spellcheck="false" autocapitalize="off" placeholder="github.com/owner/repo" required>
+        <button id="go" type="submit">Grade it</button>
+      </form>
+      <p class="examples">Try
+        <button type="button" class="chip" data-repo="expressjs/express">expressjs/express</button>
+        <button type="button" class="chip" data-repo="psf/requests">psf/requests</button>
+        <button type="button" class="chip" data-repo="BurntSushi/ripgrep">BurntSushi/ripgrep</button>
+      </p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="results" class="results" hidden></section>
+
+    <section class="how">
+      <h2>What it checks</h2>
+      <div class="how-grid">
+        <div><b>Agent instructions <span>25</span></b><p>AGENTS.md, CLAUDE.md, Cursor rules or Copilot instructions, with real commands in them.</p></div>
+        <div><b>Test command <span>20</span></b><p>One obvious command to run tests, and tests to run, so the agent can check its own work.</p></div>
+        <div><b>Type safety <span>15</span></b><p>TypeScript strictness, Python type hints, static languages. Types stop the agent guessing.</p></div>
+        <div><b>README <span>10</span></b><p>Exists, has setup and usage sections, has commands, and is long enough to be useful.</p></div>
+        <div><b>Context hogs <span>10</span></b><p>Files so big they flood the agent's context window. The worst are listed with sizes.</p></div>
+        <div><b>Lockfile, CI, linter <span>20</span></b><p>Reproducible installs, automatic test runs and fast mechanical feedback on every edit.</p></div>
+      </div>
+      <p class="fine">Runs entirely in your browser. It reads public data from the GitHub API (2 requests per repo) and the repo's raw files. No account, no key, nothing stored on a server. Scores are cached locally for 15 minutes.</p>
+    </section>
+  </main>
+
+  <script src="scoring.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
